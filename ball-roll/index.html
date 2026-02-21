@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ボールコロコロ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <a href="../index.html" class="home-link" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </a>
+
+    <div class="game-container">
+        <div class="hud">
+            <div>LEVEL: <span id="level-num">1</span></div>
+            <div>TIME: <span id="timer">0.0</span></div>
+        </div>
+
+        <div class="board-wrapper">
+            <canvas id="game-canvas" width="600" height="400"></canvas>
+
+            <div id="start-screen" class="overlay flex-center">
+                <div class="modal">
+                    <h1>ボール<br>コロコロ</h1>
+                    <p style="margin-bottom: 15px;">遊ぶステージを選んでね！</p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button id="btn-lv1"
+                            style="background: #a8e6cf; color: #333; border-color: #7BCDa3; padding: 10px 20px; font-size: 1.2rem;">🟢
+                            簡単</button>
+                        <button id="btn-lv2"
+                            style="background: #ffd3b6; color: #333; border-color: #e5b396; padding: 10px 20px; font-size: 1.2rem;">🟡
+                            中くらい（普通）</button>
+                        <button id="btn-lv3"
+                            style="background: #ffaaa5; color: #fff; border-color: #d1827e; padding: 10px 20px; font-size: 1.2rem;">🟠
+                            難しい</button>
+                        <button id="btn-lv4"
+                            style="background: #ff8b94; color: #fff; border-color: #cf666d; padding: 10px 20px; font-size: 1.2rem;">🔴
+                            上級者</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="overlay flex-center" style="display: none;">
+                <div class="modal">
+                    <h2>STAGE CLEAR!</h2>
+                    <p>TIME: <span id="final-time">0.0</span>s</p>
+                    <button id="next-btn">NEXT</button>
+                </div>
+            </div>
+
+            <div id="all-clear-screen" class="overlay flex-center" style="display: none;">
+                <div class="modal">
+                    <h2>ALL CLEAR!!</h2>
+                    <p>YOU ARE A MASTER ROLLER.</p>
+                    <button id="restart-btn">PLAY AGAIN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

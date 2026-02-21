@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake vs Worms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="../index.html" class="home-link" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </a>
+
+    <div class="game-container">
+        <div class="ui-overlay" id="start-screen">
+            <h1>Snake vs Worms</h1>
+            <p>マウスで移動 / クリックでダッシュ</p>
+            <button id="start-btn">GAME START</button>
+        </div>
+
+        <div class="ui-overlay" id="game-over-screen" style="display: none;">
+            <h2>GAME OVER</h2>
+            <p>Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">Play Again</button>
+        </div>
+
+        <div class="hud">
+            <span>Score: <span id="score">0</span></span>
+            <span style="margin-left: 20px; color: #ffeb3b;">Time: <span id="time">05:00</span></span>
+            <button id="quit-btn"
+                style="display: none; pointer-events: auto; margin-left: 20px; margin-top: -5px; padding: 5px 15px; font-size: 0.9rem; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 6px; color: #ddd; cursor: pointer; transition: background 0.2s; vertical-align: middle;">終了</button>
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

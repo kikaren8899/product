@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Merge Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <a href="../index.html" class="home-link" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </a>
+
+    <div class="game-container">
+        <div class="hud">
+            <div>Score: <span id="score">0</span></div>
+            <div style="font-size: 1.2rem; margin-top: 10px; color: #ffeb3b;">Next: <span id="next-animal"
+                    style="font-size: 2rem; display: inline-block; vertical-align: middle;">🐁</span></div>
+        </div>
+
+        <div class="board-wrapper">
+            <canvas id="game-canvas" width="450" height="650"></canvas>
+
+            <div id="game-over-screen" class="overlay flex-center" style="display: none;">
+                <div class="modal">
+                    <h2>Game Over</h2>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <button id="restart-btn">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-panel">
+            <h3>進化の輪</h3>
+            <div class="evolution-flow">
+                <div class="evo-label">最小</div>
+                <div class="evo-items">
+                    <span>🐁</span>
+                    <div class="arrow">↓</div>
+                    <span>🐤</span>
+                    <div class="arrow">↓</div>
+                    <span>🐰</span>
+                    <div class="arrow">↓</div>
+                    <span>🐱</span>
+                    <div class="arrow">↓</div>
+                    <span>🐶</span>
+                    <div class="arrow">↓</div>
+                    <span>🦊</span>
+                    <div class="arrow">↓</div>
+                    <span>🐻</span>
+                    <div class="arrow">↓</div>
+                    <span>🦁</span>
+                    <div class="arrow">↓</div>
+                    <span>🦍</span>
+                    <div class="arrow">↓</div>
+                    <span>🐘</span>
+                    <div class="arrow">↓</div>
+                    <span style="font-size: 2.2rem;">🐋</span>
+                </div>
+                <div class="evo-label">最大</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matter.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

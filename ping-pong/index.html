@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Ping Pong</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="../index.html" class="home-link" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </a>
+    <div class="game-container">
+        <div class="score-board">
+            <div id="player-score">0</div>
+            <div id="computer-score">0</div>
+        </div>
+        <div class="game-area">
+            <div class="paddle" id="player-paddle"></div>
+            <div class="paddle" id="computer-paddle"></div>
+            <div class="ball" id="ball"></div>
+            <div class="center-line"></div>
+        </div>
+        <div class="controls">
+            <!-- Screen 1: Title -->
+            <div id="ui-start">
+                <button id="btn-title-start"
+                    style="font-size: 1.5rem; padding: 15px 40px; font-weight: bold; border-width: 3px;">GAME
+                    START</button>
+            </div>
+
+            <!-- Screen 2: Mode Select -->
+            <div id="ui-mode" style="display: none;">
+                <p style="margin: 0 0 15px;">モードを選択 (Select Mode)</p>
+                <div style="display: flex; justify-content: center; gap: 20px;">
+                    <button id="btn-1p" style="padding: 10px 20px;">1 Player</button>
+                    <button id="btn-2p" style="padding: 10px 20px;">2 Players</button>
+                </div>
+                <button id="btn-mode-back"
+                    style="margin-top: 15px; font-size: 0.8rem; background: transparent; color: #aaa; border: 1px solid #555;">Cancel</button>
+            </div>
+
+            <!-- Screen 2.5: Difficulty / Stage Select -->
+            <div id="ui-difficulty" style="display: none;">
+                <p style="margin: 0 0 15px;">難易度とステージを選択</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; width: 250px; margin: 0 auto;">
+                    <button id="btn-diff-easy" style="background: #2b502c; color: white; border: 2px solid #529654;">簡単
+                        (Forest)</button>
+                    <button id="btn-diff-normal"
+                        style="background: #0c213f; color: white; border: 2px solid #285da6;">普通 (Stadium)</button>
+                    <button id="btn-diff-hard" style="background: #5c1414; color: white; border: 2px solid #b83232;">難しい
+                        (Volcano)</button>
+                    <button id="btn-diff-expert" style="background: #111; color: white; border: 2px solid #ff00ff;">上級者
+                        (Space)</button>
+                </div>
+                <button id="btn-diff-back"
+                    style="margin-top: 15px; font-size: 0.8rem; background: transparent; color: #aaa; border: 1px solid #555;">Back</button>
+            </div>
+
+            <!-- Screen 3: Playing -->
+            <div id="ui-playing" style="display: none;">
+                <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 10px;">
+                    1P: W/S or 矢印 | 2P: Left(W/S) vs Right(矢印)
+                </p>
+                <button id="btn-back" style="font-size: 0.9rem;">Back to Title</button>
+            </div>
+
+            <!-- Screen 4: Game Over -->
+            <div id="ui-game-over" style="display: none; text-align: center;">
+                <h2 id="winner-msg" style="color: #ff3366; font-size: 2rem; margin-bottom: 20px;">Winner!</h2>
+                <button id="btn-restart" style="font-size: 1.2rem; padding: 10px 30px;">Title Menu</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

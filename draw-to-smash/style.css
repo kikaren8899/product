@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #1a1a2e;
+    background-image: radial-gradient(circle at center, #16213e 0%, #0f3460 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.home-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #fff;
+    opacity: 0.8;
+    z-index: 1000;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.home-link:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background: #e94560;
+    /* fallback */
+    background: linear-gradient(135deg, #222831 0%, #393e46 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Matter.js will inject its canvas, we make sure it stays under draw-canvas */
+#canvas-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* draw-canvas needs to be above matter canvas to catch mouse events and draw the temporary line */
+#draw-canvas {
+    z-index: 10;
+    cursor: crosshair;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    /* so canvas can be drawn mostly */
+}
+
+#level-display {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#ink-bar-bg {
+    width: 200px;
+    height: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    border: 2px solid #fff;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+#ink-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: #00f260;
+    transition: width 0.1s linear, background-color 0.3s;
+}
+
+#retry-btn {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+}
+
+#retry-btn:hover {
+    background: #fff;
+    color: #0f3460;
+}
+
+#game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-modal {
+    background: linear-gradient(135deg, #e94560, #ff5722);
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#overlay-title {
+    margin: 0 0 20px 0;
+    font-size: 3rem;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+#next-btn {
+    background: #fff;
+    color: #e94560;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 800;
+    padding: 15px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+#next-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+}

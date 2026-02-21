@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kikaren Portfolio | Creative Developer</title>
+    <meta name="description" content="ポートフォリオサイト - KiKarenの作品集と自己紹介">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header class="header">
+        <a href="#" class="logo">Kikaren<span class="dot">.</span></a>
+        <nav class="nav">
+            <ul class="nav-list">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#works" class="nav-link">Works</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-bg-container">
+                <img src="assets/hero-bg.png" alt="" class="hero-bg">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container hero-content">
+                <h1 class="hero-title fade-in-up">
+                    <span class="block-reveal">Digital</span>
+                    <span class="block-reveal">Creativity</span>
+                    <span class="block-reveal">Unlocked</span>
+                </h1>
+                <p class="hero-subtitle fade-in-up delay-200">
+                    Welcome to my portfolio. I create experiences that matter.
+                </p>
+                <div class="hero-cta fade-in-up delay-400">
+                    <a href="#works" class="btn btn-primary">View Works</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">About Me</h2>
+                    <span class="section-subtitle">Who I Am</span>
+                </div>
+                <div class="about-content">
+                    <div class="about-text fade-in-up">
+                        <h3 class="about-heading">Hi, I'm <span class="highlight">Kikaren</span>.</h3>
+                        <p>
+                            デジタル領域で活動するクリエイターです。
+                            洗練されたデザインとインタラクティブな体験を追求し、
+                            ユーザーの心に残る作品を生み出すことに情熱を注いでいます。
+                        </p>
+                        <p>
+                            常に新しい技術とトレンドを取り入れ、
+                            「美しさ」と「機能性」を両立させたソリューションを提供します。
+                        </p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Web Design</span>
+                            <span class="skill-tag">Front-end Dev</span>
+                            <span class="skill-tag">UI/UX</span>
+                            <span class="skill-tag">Digital Art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="section works">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="section-title">Selected Works</h2>
+                    <span class="section-subtitle">My Portfolio</span>
+                </div>
+
+                <div class="works-grid">
+                    <!-- Project 1 -->
+                    <article class="work-card fade-in-up">
+                        <div class="work-image-wrapper">
+                            <img src="assets/ping-pong-thumb.png" alt="Retro Ping Pong" class="work-image">
+                            <div class="work-overlay">
+                                <a href="ping-pong/index.html" class="work-link">Play Game</a>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Retro Ping Pong</h3>
+                            <p class="work-desc">HTML5 CanvasとJavaScriptで制作した、クラシックなピンポンゲーム。</p>
+                            <div class="work-tags">
+                                <span>Game Dev</span>
+                                <span>JavaScript</span>
+                                <span style="background: rgba(255, 255, 255, 0.1); color: #ccc;">レトロ系</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="work-card fade-in-up delay-200">
+                        <div class="work-image-wrapper">
+                            <!-- CSS Preview Thumbnail (No Image) -->
+                            <div class="work-thumb-preview"
+                                style="background: #090a0f; width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <!-- Snake Body -->
+                                <div
+                                    style="position: absolute; width: 120px; height: 16px; background: #00f260; border-radius: 8px; transform: rotate(-15deg); top: 50%; left: 30%;">
+                                </div>
+                                <!-- Snake Head -->
+                                <div
+                                    style="position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 46%; left: 63%;">
+                                </div>
+                                <!-- Fruits -->
+                                <span style="font-size: 20px; position: absolute; top: 30%; left: 20%;">🍎</span>
+                                <span style="font-size: 20px; position: absolute; bottom: 30%; right: 25%;">🍌</span>
+                                <span style="font-size: 20px; position: absolute; top: 20%; right: 40%;">🍇</span>
+                            </div>
+                            <div class="work-overlay">
+                                <a href="snake-game/index.html" class="work-link">Play Game</a>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Snake vs Worms</h3>
+                            <p class="work-desc">ネオン輝く世界でスリザリング！対戦型スネークゲーム。</p>
+                            <div class="work-tags">
+                                <span>Game Dev</span>
+                                <span>JavaScript</span>
+                                <span style="background: rgba(0, 242, 96, 0.2); color: #00f260;">かっこいい系</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="work-card fade-in-up delay-400">
+                        <div class="work-image-wrapper">
+                            <!-- CSS Preview Thumbnail for Tetris -->
+                            <div class="work-thumb-preview"
+                                style="background: #0c081f; width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background-image: radial-gradient(circle at center, #1e0940 0%, #0c081f 100%);">
+                                <!-- Tetris Blocks -->
+                                <div
+                                    style="position: absolute; width: 40px; height: 10px; background: rgba(0,0,0,0.5); border: 2px solid #00f0f0; box-shadow: 0 0 10px rgba(0,240,240,0.5); top: 20%; left: 45%; transform: rotate(90deg);">
+                                </div>
+                                <div
+                                    style="position: absolute; width: 20px; height: 20px; background: rgba(0,0,0,0.5); border: 2px solid #f0f000; box-shadow: 0 0 10px rgba(240,240,0,0.5); top: 45%; left: 35%;">
+                                </div>
+                                <div
+                                    style="position: absolute; width: 30px; height: 10px; background: rgba(0,0,0,0.5); border: 2px solid #a000f0; box-shadow: 0 0 10px rgba(160,0,240,0.5); top: 55%; left: 55%;">
+                                </div>
+                                <div
+                                    style="position: absolute; width: 10px; height: 10px; background: rgba(0,0,0,0.5); border: 2px solid #a000f0; box-shadow: 0 0 10px rgba(160,0,240,0.5); top: 45%; left: 60%;">
+                                </div>
+                            </div>
+                            <div class="work-overlay">
+                                <a href="tetris/index.html" class="work-link">Play Game</a>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Neon Tetris</h3>
+                            <p class="work-desc">ネオンエフェクトとサイバーパンク風UIの世界で楽しむテトリス。</p>
+                            <div class="work-tags">
+                                <span>Game Dev</span>
+                                <span>JavaScript</span>
+                                <span style="background: rgba(191, 0, 255, 0.2); color: #bf00ff;">かっこいい系</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 (Animal Merge) -->
+                    <article class="work-card fade-in-up delay-200">
+                        <div class="work-image-wrapper">
+                            <div class="work-thumb-preview"
+                                style="background: #ffdfba; width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background-image: radial-gradient(circle at center, #ffdcb3 0%, #ffc080 100%);">
+                                <span
+                                    style="font-size: 40px; position: absolute; top: 10%; right: 20%; transform: rotate(15deg);">🐱</span>
+                                <span
+                                    style="font-size: 60px; position: absolute; top: 30%; left: 10%; transform: rotate(-10deg);">🐶</span>
+                                <span
+                                    style="font-size: 80px; position: absolute; bottom: 10%; right: 30%; transform: rotate(5deg);">🐻</span>
+                                <span
+                                    style="font-size: 100px; position: absolute; bottom: -10px; left: 20%; transform: rotate(-15deg);">🦁</span>
+                            </div>
+                            <div class="work-overlay">
+                                <a href="animal-merge/index.html" class="work-link">Play Game</a>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Animal Merge</h3>
+                            <p class="work-desc">動物たちを落として合体させる、物理演算パズルゲーム。</p>
+                            <div class="work-tags">
+                                <span>Game Dev</span>
+                                <span>JavaScript</span>
+                                <span style="background: rgba(255, 183, 77, 0.2); color: #ff9800;">可愛い系</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 (Ball Roll) -->
+                    <article class="work-card fade-in-up delay-400">
+                        <div class="work-image-wrapper">
+                            <div class="work-thumb-preview"
+                                style="background: #87CEEB; width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                                <!-- Scratch-like Pop Design -->
+                                <!-- Sun -->
+                                <div
+                                    style="position: absolute; width: 40px; height: 40px; background: #FFD700; border-radius: 50%; top: 10%; right: 10%;">
+                                </div>
+                                <!-- Cloud -->
+                                <div
+                                    style="position: absolute; width: 60px; height: 20px; background: #fff; border-radius: 10px; top: 20%; left: 20%;">
+                                </div>
+
+                                <!-- Walls / Land -->
+                                <div
+                                    style="position: absolute; width: 60px; height: 30px; background: #32CD32; border-radius: 5px; top: 50%; left: 30%; border: 3px solid #228B22;">
+                                </div>
+                                <div
+                                    style="position: absolute; width: 40px; height: 60px; background: #32CD32; border-radius: 5px; top: 40%; right: 30%; border: 3px solid #228B22;">
+                                </div>
+
+                                <!-- Cute Red Ball -->
+                                <div
+                                    style="position: absolute; width: 26px; height: 26px; background: #FF4500; border-radius: 50%; bottom: 25%; left: 40%; border: 2px solid #8B0000; box-shadow: inset -3px -3px 0 rgba(0,0,0,0.2);">
+                                    <div
+                                        style="position: absolute; width: 6px; height: 6px; background: #fff; border-radius: 50%; top: 4px; left: 4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="work-overlay">
+                                <a href="ball-roll/index.html" class="work-link">Play Game</a>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">ボールコロコロ</h3>
+                            <p class="work-desc">矢印キーを使って赤いボールを転がし、ゴールを目指すポップなアクションパズル。</p>
+                            <div class="work-tags">
+                                <span>Game Dev</span>
+                                <span>JavaScript</span>
+                                <span style="background: rgba(255, 105, 180, 0.2); color: #FF1493;">ポップ系</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="container">
+                <div class="contact-wrapper fade-in-up">
+                    <h2 class="contact-title">Let's Create Something Amazing</h2>
+                    <p class="contact-text">
+                        プロジェクトのご相談やコラボレーションについて、お気軽にご連絡ください。
+                    </p>
+                    <a href="mailto:contact@kikaren.example" class="btn btn-primary">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">Kikaren<span class="dot">.</span></div>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">Twitter</a>
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="GitHub">GitHub</a>
+            </div>
+            <p class="copyright">&copy; 2024 Kikaren. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
