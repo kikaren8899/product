@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花札 こいこい</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="../index.html" class="home-link" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </a>
+    <div class="game-container">
+        <!-- 対戦相手（CPU）のエリア -->
+        <div class="player-area opponent-area" id="opponent-area">
+            <div class="player-info">
+                <h2>CPU</h2>
+                <div class="score">得点: <span id="cpu-score">0</span></div>
+            </div>
+            <div class="hand" id="cpu-hand"></div>
+            <div class="captured-area" id="cpu-captured">
+                <div class="captured-title">獲得札</div>
+                <div class="captured-cards"></div>
+            </div>
+        </div>
+
+        <!-- 場札エリア -->
+        <div class="field-area">
+            <div class="deck-area">
+                <div class="deck" id="deck">山札</div>
+            </div>
+            <div class="field" id="field"></div>
+            <!-- アクションメッセージ（役ができたときなど） -->
+            <div class="action-message" id="action-message"></div>
+        </div>
+
+        <!-- プレイヤーのエリア -->
+        <div class="player-area user-area" id="user-area">
+            <div class="captured-area" id="user-captured">
+                <div class="captured-title">獲得札</div>
+                <div class="captured-cards"></div>
+            </div>
+            <div class="hand" id="user-hand"></div>
+            <div class="player-info">
+                <h2>あなた</h2>
+                <div class="score">得点: <span id="user-score">0</span></div>
+            </div>
+        </div>
+
+        <!-- こいこい/勝負 選択モ달 -->
+        <div class="modal hidden" id="choice-modal">
+            <div class="modal-content">
+                <h2>役ができました！</h2>
+                <p id="yaku-name">五光 (10文)</p>
+                <div class="modal-buttons">
+                    <button id="btn-koikoi" class="btn btn-primary">こいこい</button>
+                    <button id="btn-shobu" class="btn btn-danger">勝負（あがり）</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- スタート/結果画面 -->
+        <div class="overlay" id="overlay">
+            <div class="overlay-content">
+                <h1 class="game-title">花札 こいこい</h1>
+                <p class="description">日本の伝統ゲーム・こいこいを美しいデザインで楽しめます。</p>
+                <div id="result-text" class="hidden"></div>
+                <button id="btn-start" class="btn btn-primary btn-large">ゲームスタート</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
