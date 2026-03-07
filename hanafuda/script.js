@@ -358,7 +358,7 @@ function showEnlargedCard(cardData, callback) {
 
 function endTurn() {
     if (gameState.userHand.length === 0 && gameState.cpuHand.length === 0) {
-        endGame('流局（引き分け）');
+        endGame('流局（引き分け）', 'お互いに手札がなくなりました', '0点');
         return;
     }
 
@@ -436,7 +436,7 @@ function checkYaku() {
             // CPUはとりあえず勝負する（簡易AI）
             showMessage(`CPU: 役完成 ${yakuNames}`, 2000);
             setTimeout(() => {
-                endGame(`CPUの勝ち！ (${gameState.cpuScore}点)`);
+                endGame('CPUの勝ち！', `役: ${yakuNames}`, `${gameState.cpuScore}点`);
             }, 2500);
         }
     }
@@ -491,16 +491,34 @@ el.btnKoikoi.addEventListener('click', () => {
 
 el.btnShobu.addEventListener('click', () => {
     el.choiceModal.classList.add('hidden');
-    endGame(`あなたの勝ち！ (${gameState.userScore}点)`);
+    let yakuStr = gameState.userYaku.join(', ');
+    endGame('あなたの勝ち！', `役: ${yakuStr}`, `${gameState.userScore}点`);
 });
 
-function endGame(msg) {
-    el.resultText.innerHTML = `<h2>${msg}</h2>`;
+function endGame(title, subtitle = '', points = '') {
+    el.resultText.innerHTML = `
+        <h2 style="font-size: 2.2rem; margin: 0 0 10px; color: var(--primary-color);">${title}</h2>
+        ${points ? `<h3 style="font-size: 1.8rem; margin: 0 0 10px; color: var(--highlight);">${points}</h3>` : ''}
+        ${subtitle ? `<p style="font-size: 1.2rem; color: #ccc; margin: 0;">${subtitle}</p>` : ''}
+    `;
     el.resultText.classList.remove('hidden');
+
+    // 勝利時のタイトル（花札こいこい等）を隠して結果を見やすくする
+    const gameTitle = el.overlay.querySelector('.game-title');
+    const desc = el.overlay.querySelector('.description');
+    if (gameTitle) gameTitle.style.display = 'none';
+    if (desc) desc.style.display = 'none';
+
     el.overlay.classList.remove('hidden');
     el.btnStart.textContent = 'もう一度プレイ';
 }
 
 el.btnStart.addEventListener('click', () => {
+    // リセット時にタイトルを再表示する
+    const gameTitle = el.overlay.querySelector('.game-title');
+    const desc = el.overlay.querySelector('.description');
+    if (gameTitle) gameTitle.style.display = 'block';
+    if (desc) desc.style.display = 'block';
+
     initGame();
 });

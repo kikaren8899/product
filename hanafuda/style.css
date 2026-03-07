@@ -273,7 +273,8 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.85);
+    background-color: rgba(0, 0, 0, 0.5);
+    /* 0.85から0.5に変更して背景のカードを見えるように */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -288,11 +289,14 @@ body {
 .overlay-content,
 .modal-content {
     background-color: var(--secondary-color);
-    padding: 40px;
+    padding: 25px 40px;
+    /* パディングを少し減らして小さく */
     border-radius: 15px;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     border: 2px solid var(--primary-color);
+    max-width: 80%;
+    /* 幅を制限 */
 }
 
 .game-title {
