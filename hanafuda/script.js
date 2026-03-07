@@ -267,10 +267,93 @@ function drawFromDeck() {
     let drawnCard = gameState.deck.pop();
     showMessage(`山札から: ${drawnCard.name}`, 1500);
 
-    // 一旦場に置く（アニメーション風）
-    setTimeout(() => {
-        processMatch(drawnCard, null); // targetCard指定なしで自動処理
-    }, 1000);
+    // 場札に同じ月のカードがあるか判定
+    let hasMatch = gameState.field.some(c => c.month === drawnCard.month);
+
+    // 自分の番で、かつ場の札とペアになる場合のみアップ（7秒）
+    if (gameState.turn === 'user' && hasMatch) {
+        showEnlargedCard(drawnCard, () => {
+            processMatch(drawnCard, null); // targetCard指定なしで自動処理
+        });
+    } else {
+        // CPUの番や、ペアにならない場合はすぐに（1秒で）処理
+        setTimeout(() => {
+            processMatch(drawnCard, null);
+        }, 1000);
+    }
+}
+
+function showEnlargedCard(cardData, callback) {
+    const overlay = document.createElement('div');
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100%';
+    overlay.style.height = '100%';
+    overlay.style.backgroundColor = 'rgba(0,0,0,0.85)';
+    overlay.style.display = 'flex';
+    overlay.style.flexDirection = 'column';
+    overlay.style.justifyContent = 'center';
+    overlay.style.alignItems = 'center';
+    overlay.style.zIndex = '9999';
+    overlay.style.opacity = '0';
+    overlay.style.transition = 'opacity 0.3s';
+
+    const title = document.createElement('h2');
+    title.textContent = `山札オープン: ${cardData.name}`;
+    title.style.color = '#fff';
+    title.style.marginBottom = '20px';
+    title.style.fontSize = '2rem';
+    title.style.textShadow = '2px 2px 10px rgba(0,0,0,0.8)';
+
+    const cardContainer = document.createElement('div');
+    cardContainer.style.width = '240px';
+    cardContainer.style.height = '360px';
+    cardContainer.style.backgroundColor = 'var(--card-bg)';
+    cardContainer.style.border = '4px solid #fff';
+    cardContainer.style.borderRadius = '10px';
+    cardContainer.style.position = 'relative';
+    cardContainer.style.overflow = 'hidden';
+    cardContainer.style.boxShadow = '0 10px 40px rgba(0,0,0,0.8)';
+    cardContainer.style.transform = 'scale(0.5) translateY(50px)';
+    cardContainer.style.transition = 'transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+    cardContainer.innerHTML = `
+        <img src="${cardData.picture}" alt="${cardData.name}" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+        <div style="z-index: 10; position: absolute; top: 10px; left: 10px; font-size: 1.2rem; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 5px;">${cardData.month}月</div>
+        <div style="z-index: 10; position: absolute; bottom: 10px; right: 10px; font-size: 1.2rem; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 5px;">${cardData.type}</div>
+    `;
+
+    const skipHint = document.createElement('p');
+    skipHint.textContent = '※画面クリックでスキップできます';
+    skipHint.style.color = 'rgba(255,255,255,0.6)';
+    skipHint.style.marginTop = '20px';
+
+    overlay.appendChild(title);
+    overlay.appendChild(cardContainer);
+    overlay.appendChild(skipHint);
+    document.body.appendChild(overlay);
+
+    overlay.offsetHeight; // reflow
+    overlay.style.opacity = '1';
+    cardContainer.style.transform = 'scale(1) translateY(0)';
+
+    let isDone = false;
+    const finish = () => {
+        if (isDone) return;
+        isDone = true;
+        overlay.style.opacity = '0';
+        cardContainer.style.transform = 'scale(0.8) translateY(-50px)';
+        setTimeout(() => {
+            if (document.body.contains(overlay)) {
+                document.body.removeChild(overlay);
+            }
+            callback();
+        }, 300);
+    };
+
+    setTimeout(finish, 7000);
+    overlay.addEventListener('click', finish);
 }
 
 function endTurn() {
