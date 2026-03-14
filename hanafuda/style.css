@@ -180,6 +180,29 @@ body {
     border-color: var(--highlight);
     box-shadow: 0 0 10px var(--highlight);
     transform: translateY(-10px);
+    z-index: 5;
+}
+
+/* ペア可能なカードの強調（黄色） */
+.card.match-glow {
+    border: 3px solid #ffff00 !important;
+    box-shadow: 0 0 25px #ffff00, 0 0 15px rgba(255, 255, 0, 0.8) inset !important;
+    animation: pulse-yellow 1.2s infinite;
+    z-index: 10;
+}
+
+@keyframes pulse-yellow {
+    0% {
+        box-shadow: 0 0 10px #ffff00;
+    }
+
+    50% {
+        box-shadow: 0 0 35px #ffff00, 0 0 45px rgba(255, 255, 0, 0.8);
+    }
+
+    100% {
+        box-shadow: 0 0 10px #ffff00;
+    }
 }
 
 .card.hidden-card {
@@ -229,25 +252,13 @@ body {
     z-index: 2;
 }
 
-/* 種類別のスタイル */
-.type-hikari {
-    background: linear-gradient(135deg, #fff9e6, #ffd700);
-    border-color: gold;
-}
-
-.type-tane {
-    background: linear-gradient(135deg, #ffe6e6, #ff9999);
-    border-color: crimson;
-}
-
-.type-tanzaku {
-    background: linear-gradient(135deg, #e6e6ff, #9999ff);
-    border-color: blue;
-}
-
+/* 種類別のスタイル（背景装飾を削除して黄色い光を目立たせる） */
+.type-hikari,
+.type-tane,
+.type-tanzaku,
 .type-kasu {
-    background-color: #f0f0f0;
-    border-color: #888;
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
 }
 
 /* アクションメッセージ */

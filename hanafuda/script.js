@@ -168,16 +168,50 @@ function renderCards(cards, container, isFaceUp, type) {
         // イベント設定
         if (gameState.turn === 'user') {
             if (type === 'hand' && isFaceUp && gameState.phase === 'hand') {
-                cardObj.onclick = () => selectUserCard(cardData);
+                cardObj.onclick = () => {
+                    const hasMatch = gameState.field.some(fc => fc.month === cardData.month);
+                    if (gameState.selectedCard && gameState.selectedCard.id === cardData.id) {
+                        // すでに選択されている場合は強制的に場に出す
+                        processMatch(cardData, null);
+                    } else if (!hasMatch) {
+                        // ペアがない場合は1クリックで自動的に場に出す
+                        processMatch(cardData, null);
+                    } else {
+                        // ペアがある場合は選択状態にする
+                        selectUserCard(cardData);
+                    }
+                };
             }
-            if (type === 'field' && gameState.phase === 'hand' && gameState.selectedCard) {
-                cardObj.onclick = () => processMatch(gameState.selectedCard, cardData);
+            if (type === 'field' && gameState.turn === 'user' && (gameState.phase === 'hand' && gameState.selectedCard || gameState.phase === 'deck' && gameState.currentDrawnCard)) {
+                cardObj.onclick = () => {
+                    const playedCard = gameState.phase === 'hand' ? gameState.selectedCard : gameState.currentDrawnCard;
+                    processMatch(playedCard, cardData);
+                };
             }
         }
 
         // 選択中のカードを強調
         if (gameState.selectedCard && gameState.selectedCard.id === cardData.id) {
             cardObj.classList.add('selected');
+        }
+
+        // ペアのヒント表示
+        if (gameState.turn === 'user') {
+            if (type === 'hand' && isFaceUp) {
+                // 自分の手札：場に一致するカードがあれば強調（フェーズを問わず自分の番なら表示）
+                const hasMatch = gameState.field.some(fc => fc.month === cardData.month);
+                if (hasMatch) cardObj.classList.add('match-glow');
+            } else if (gameState.phase === 'hand' && type === 'field' && gameState.selectedCard) {
+                // 場札：選択中の手札と一致すれば強調
+                if (cardData.month === gameState.selectedCard.month) {
+                    cardObj.classList.add('match-glow');
+                }
+            } else if (gameState.phase === 'deck' && type === 'field' && gameState.currentDrawnCard) {
+                // 山札フェーズ：引いたカードと一致する場札を強調
+                if (cardData.month === gameState.currentDrawnCard.month) {
+                    cardObj.classList.add('match-glow');
+                }
+            }
         }
 
         container.appendChild(cardObj);
@@ -265,22 +299,17 @@ function drawFromDeck() {
         return;
     }
     let drawnCard = gameState.deck.pop();
-    showMessage(`山札から: ${drawnCard.name}`, 1500);
+    gameState.currentDrawnCard = drawnCard;
+    renderAll(); // 場札を光らせるために再描画
 
-    // 場札に同じ月のカードがあるか判定
-    let hasMatch = gameState.field.some(c => c.month === drawnCard.month);
-
-    // 自分の番で、かつ場の札とペアになる場合のみアップ（7秒）
-    if (gameState.turn === 'user' && hasMatch) {
-        showEnlargedCard(drawnCard, () => {
-            processMatch(drawnCard, null); // targetCard指定なしで自動処理
-        });
-    } else {
-        // CPUの番や、ペアにならない場合はすぐに（1秒で）処理
-        setTimeout(() => {
-            processMatch(drawnCard, null);
-        }, 1000);
-    }
+    // 山札から何を引いたか明確にするため、常に拡大表示（7秒間）を行う
+    showEnlargedCard(drawnCard, () => {
+        processMatch(drawnCard, null);
+        // processMatch内でフェーズが進まなかった（複数マッチで選択待ち）場合を除き、drawnCardをクリア
+        if (gameState.phase !== 'deck' || !gameState.currentDrawnCard) {
+            gameState.currentDrawnCard = null;
+        }
+    });
 }
 
 function showEnlargedCard(cardData, callback) {
@@ -300,7 +329,8 @@ function showEnlargedCard(cardData, callback) {
     overlay.style.transition = 'opacity 0.3s';
 
     const title = document.createElement('h2');
-    title.textContent = `山札オープン: ${cardData.name}`;
+    const turnLabel = gameState.turn === 'user' ? 'あなた' : 'CPU';
+    title.textContent = `${turnLabel}の引き: ${cardData.name}`;
     title.style.color = '#fff';
     title.style.marginBottom = '20px';
     title.style.fontSize = '2rem';
@@ -317,6 +347,14 @@ function showEnlargedCard(cardData, callback) {
     cardContainer.style.boxShadow = '0 10px 40px rgba(0,0,0,0.8)';
     cardContainer.style.transform = 'scale(0.5) translateY(50px)';
     cardContainer.style.transition = 'transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+    // 自分の番で、山札のカードが場札とマッチする場合のみ、黄色く光らせる
+    const hasMatch = gameState.field.some(c => c.month === cardData.month);
+    if (gameState.turn === 'user' && hasMatch) {
+        cardContainer.style.borderColor = '#ffff00';
+        cardContainer.style.boxShadow = '0 0 30px #ffff00, 0 10px 40px rgba(0,0,0,0.8)';
+        cardContainer.style.animation = 'pulse-yellow 1.5s infinite';
+    }
 
     cardContainer.innerHTML = `
         <img src="${cardData.picture}" alt="${cardData.name}" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
@@ -364,6 +402,8 @@ function endTurn() {
 
     gameState.turn = gameState.turn === 'user' ? 'cpu' : 'user';
     gameState.phase = 'hand';
+    gameState.currentDrawnCard = null;
+    gameState.selectedCard = null;
     if (gameState.turn === 'user') {
         showMessage('あなたの番です', 1000);
         renderAll();
@@ -436,7 +476,10 @@ function checkYaku() {
             // CPUはとりあえず勝負する（簡易AI）
             showMessage(`CPU: 役完成 ${yakuNames}`, 2000);
             setTimeout(() => {
-                endGame('CPUの勝ち！', `役: ${yakuNames}`, `${gameState.cpuScore}点`);
+                // CPUが獲得した全役の一覧を作成
+                const allYaku = calculateScore(gameState.cpuCaptured).yaku;
+                const detailStr = allYaku.map(y => `${y.name} (${y.point}点)`).join('<br>');
+                endGame('CPUの勝ち！', detailStr, `${gameState.cpuScore}点`);
             }, 2500);
         }
     }
@@ -491,15 +534,27 @@ el.btnKoikoi.addEventListener('click', () => {
 
 el.btnShobu.addEventListener('click', () => {
     el.choiceModal.classList.add('hidden');
-    let yakuStr = gameState.userYaku.join(', ');
-    endGame('あなたの勝ち！', `役: ${yakuStr}`, `${gameState.userScore}点`);
+    // ユーザーが獲得した全役の一覧を作成
+    const allYaku = calculateScore(gameState.userCaptured).yaku;
+    const detailStr = allYaku.map(y => `${y.name} (${y.point}点)`).join('<br>');
+    endGame('あなたの勝ち！', detailStr, `${gameState.userScore}点`);
+});
+
+// 場（背景）をクリックした時に選択中のカードを場に出す（ペアがない時用）
+el.field.addEventListener('click', (e) => {
+    if (e.target === el.field && gameState.turn === 'user' && gameState.phase === 'hand' && gameState.selectedCard) {
+        processMatch(gameState.selectedCard, null);
+    }
 });
 
 function endGame(title, subtitle = '', points = '') {
     el.resultText.innerHTML = `
         <h2 style="font-size: 2.2rem; margin: 0 0 10px; color: var(--primary-color);">${title}</h2>
-        ${points ? `<h3 style="font-size: 1.8rem; margin: 0 0 10px; color: var(--highlight);">${points}</h3>` : ''}
-        ${subtitle ? `<p style="font-size: 1.2rem; color: #ccc; margin: 0;">${subtitle}</p>` : ''}
+        <div style="margin: 20px 0; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px;">
+            <p style="font-size: 1rem; color: #ccc; margin-bottom: 5px;">成立した役</p>
+            <p style="font-size: 1.3rem; color: #fff; line-height: 1.6;">${subtitle}</p>
+        </div>
+        ${points ? `<p style="font-size: 1rem; color: #ccc; margin-bottom: 5px;">合計得点</p><h3 style="font-size: 2.5rem; margin: 0; color: var(--highlight);">${points}</h3>` : ''}
     `;
     el.resultText.classList.remove('hidden');
 
